@@ -1,0 +1,126 @@
+{
+ "tag": "PERIO",
+ "outcome_column": "nhis__치주질환__진료실인원수",
+ "outcome_label_en": "People treated for periodontal and other non-caries dental disorders (K00-K01, K03-K08 principal diagnosis; NHIS Regional Medical Care Utilization Statistics, annual, place of residence)",
+ "disease_en": "Dental care for periodontal and other non-caries dental disorders",
+ "disease_ko": "치주질환 진료(치과 이용)",
+ "forced": [
+  "eloc__DT_1YL20421E__1인당도시지역면적현황__도시지역인구",
+  "eloc__DT_1YL20981__인구천명당의료기관종사의사수＜br＞(A÷B×1000)",
+  "eloc__DT_1YL20701__남녀성비＜br＞(A÷B×100)",
+  "eloc__DT_1YL20891__재정자주도(세입과목개편전)",
+  "ext__pop80_share"
+ ],
+ "negative_controls": [
+  "kchs__DT_H_BELT__SR",
+  "eloc__DT_1YL13901__뺑소니교통사고율＜br＞(A÷B×100)",
+  "eloc__DT_1YL20331__지수__계"
+ ],
+ "sets": {
+  "S1_narrative_full": [
+   "ext__dentists_per100k",
+   "ext__basic_livelihood_rate",
+   "ext__tertiary_educated_share",
+   "eloc__DT_1YL12701__독거노인가구비율＜br＞(A÷B×100)",
+   "kchs__DT_H_SM__SR",
+   "kchs__DT_DIA_DOCTOR__SR",
+   "kchs__DT_H_OR_INCONV__SR",
+   "kchs__DT_H_OR_BRUSH__SR",
+   "chk__수검률",
+   "kchs__DT_H_EX_WALK__SR"
+  ],
+  "S2_enabling": [
+   "ext__dentists_per100k",
+   "ext__basic_livelihood_rate",
+   "ext__tertiary_educated_share",
+   "eloc__DT_1YL12701__독거노인가구비율＜br＞(A÷B×100)"
+  ],
+  "S3_need": [
+   "kchs__DT_H_SM__SR",
+   "kchs__DT_DIA_DOCTOR__SR",
+   "kchs__DT_H_OR_INCONV__SR"
+  ],
+  "S4_oral_health_behaviour": [
+   "kchs__DT_H_OR_BRUSH__SR",
+   "chk__수검률",
+   "kchs__DT_H_EX_WALK__SR"
+  ],
+  "S5_core": [
+   "ext__dentists_per100k",
+   "ext__basic_livelihood_rate",
+   "ext__tertiary_educated_share",
+   "kchs__DT_H_SM__SR",
+   "kchs__DT_DIA_DOCTOR__SR"
+  ]
+ },
+ "expected_direction": {
+  "ext__dentists_per100k": "+",
+  "ext__basic_livelihood_rate": "-",
+  "ext__tertiary_educated_share": "+",
+  "eloc__DT_1YL12701__독거노인가구비율＜br＞(A÷B×100)": "-",
+  "kchs__DT_H_SM__SR": "+",
+  "kchs__DT_DIA_DOCTOR__SR": "+",
+  "kchs__DT_H_OR_INCONV__SR": "+",
+  "kchs__DT_H_OR_BRUSH__SR": "+",
+  "chk__수검률": "+",
+  "kchs__DT_H_EX_WALK__SR": "-"
+ },
+ "transform": {
+  "ext__dentists_per100k": "log",
+  "ext__basic_livelihood_rate": "none",
+  "ext__tertiary_educated_share": "none",
+  "eloc__DT_1YL12701__독거노인가구비율＜br＞(A÷B×100)": "none",
+  "kchs__DT_H_SM__SR": "none",
+  "kchs__DT_DIA_DOCTOR__SR": "none",
+  "kchs__DT_H_OR_INCONV__SR": "none",
+  "kchs__DT_H_OR_BRUSH__SR": "none",
+  "chk__수검률": "none",
+  "kchs__DT_H_EX_WALK__SR": "none",
+  "kchs__DT_H_BELT__SR": "none",
+  "eloc__DT_1YL13901__뺑소니교통사고율＜br＞(A÷B×100)": "none",
+  "eloc__DT_1YL20331__지수__계": "none",
+  "eloc__DT_1YL20421E__1인당도시지역면적현황__도시지역인구": "share_of_pop(도시지역인구÷population(마스터))",
+  "eloc__DT_1YL20981__인구천명당의료기관종사의사수＜br＞(A÷B×1000)": "none",
+  "eloc__DT_1YL20701__남녀성비＜br＞(A÷B×100)": "none",
+  "eloc__DT_1YL20891__재정자주도(세입과목개편전)": "none",
+  "ext__pop80_share": "none"
+ },
+ "rules": {
+  "likelihood": "forced-only 모형 WAIC 낮은 쪽(Poisson/NB)",
+  "set_choice": "WAIC 최소, 4 이내면 변수 적은 세트",
+  "credible": "95% CrI 1 제외",
+  "vif_drop": 10,
+  "multiverse_specs": 200,
+  "main_model_note": "Principal model = S1_narrative_full (10 district characteristics + 5 forced controls). VIF>10 retained and reported."
+ },
+ "note": "Covariates selected from the dental care use literature and grouped by the Andersen behavioral model: enabling (dentist density, basic livelihood security recipients, older adults living alone), predisposing (tertiary education), need (current smoking, diagnosed diabetes, chewing difficulty aged 65+) and health behaviors (toothbrushing after lunch, general health screening uptake, walking).",
+ "extra_columns": {
+  "ext__pop80_share": [
+   "PERIO_Estd2.csv",
+   "pop80_share_raw"
+  ],
+  "ext__dentists_per100k": [
+   "EXT_canonical_pool_PERIO_261109.csv",
+   "dentists_per100k"
+  ],
+  "ext__basic_livelihood_rate": [
+   "EXT_canonical_pool_PERIO_261109.csv",
+   "basic_livelihood_rate"
+  ],
+  "ext__tertiary_educated_share": [
+   "EXT_canonical_pool_PERIO_261109.csv",
+   "tertiary_educated_share"
+  ]
+ },
+ "offset_E_column": "E_std2",
+ "offset_E_file": "PERIO_Estd2.csv",
+ "offset_E_label": "age-standardised E, fine age bands to 75+ (E_std2)",
+ "population_override": [
+  {
+   "year": 2023,
+   "fbd_region": "경상남도창원시",
+   "population": 1009038,
+   "source": "KOSIS DT_1YL20651E 2023 통합창원시 계; FBD_DATA_ZIP/2023.csv 창원 블록이 2022값 복사(유방암 11/4 population_final_audit)"
+  }
+ ]
+}

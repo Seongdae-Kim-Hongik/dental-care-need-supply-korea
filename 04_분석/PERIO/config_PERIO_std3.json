@@ -1,0 +1,376 @@
+{
+ "tag": "PERIO",
+ "outcome_column": "nhis__치주질환__진료실인원수",
+ "outcome_label_en": "People treated for periodontal and other non-caries dental disorders (K00-K01, K03-K08 principal diagnosis; NHIS Regional Medical Care Utilization Statistics, annual, place of residence)",
+ "disease_ko": "치주질환 진료(치과 이용)",
+ "disease_en": "Dental care for periodontal and other non-caries dental disorders",
+ "forced": [
+  "urban_population_share",
+  "physicians_per_1000",
+  "sex_ratio",
+  "fiscal_independence",
+  "pop80_share"
+ ],
+ "candidates": [
+  "dentists_per_100k",
+  "basic_livelihood_rate",
+  "tertiary_educated_share",
+  "older_single_household_share",
+  "current_smoking_rate",
+  "diabetes_diagnosis_rate",
+  "chewing_discomfort_rate_65plus",
+  "toothbrushing_after_lunch_rate",
+  "screening_uptake",
+  "walking_practice_rate"
+ ],
+ "negative_controls": [
+  "seatbelt_wearing_rate",
+  "hit_and_run_rate",
+  "traffic_culture_index"
+ ],
+ "sets": {
+  "S1_narrative_full": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "older_single_household_share",
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate",
+   "chewing_discomfort_rate_65plus",
+   "toothbrushing_after_lunch_rate",
+   "screening_uptake",
+   "walking_practice_rate"
+  ],
+  "S2_enabling": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "older_single_household_share"
+  ],
+  "S3_need": [
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate",
+   "chewing_discomfort_rate_65plus"
+  ],
+  "S4_oral_health_behaviour": [
+   "toothbrushing_after_lunch_rate",
+   "screening_uptake",
+   "walking_practice_rate"
+  ],
+  "S5_core": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate"
+  ],
+  "S1b_obesity_sensitivity": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "older_single_household_share",
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate",
+   "chewing_discomfort_rate_65plus",
+   "toothbrushing_after_lunch_rate",
+   "screening_uptake",
+   "walking_practice_rate",
+   "obesity_rate"
+  ]
+ },
+ "sensitivity_sets": [
+  "S1b_obesity_sensitivity"
+ ],
+ "sensitivity_only_vars": [
+  "obesity_rate"
+ ],
+ "offset_column": "population",
+ "offset_sensitivity": null,
+ "offset_fallback": null,
+ "exclude_years": [],
+ "vars": {
+  "urban_population_share": {
+   "key": "urban_population_share",
+   "column": "eloc__DT_1YL20421E__1인당도시지역면적현황__도시지역인구",
+   "transform": "pct_of_pop",
+   "label_en": "Urban-zone population share (%)",
+   "label_ko": "도시지역 인구 비율",
+   "expected_direction": "",
+   "role": "forced",
+   "raw_key": "eloc__DT_1YL20421E__1인당도시지역면적현황__도시지역인구"
+  },
+  "physicians_per_1000": {
+   "key": "physicians_per_1000",
+   "column": "eloc__DT_1YL20981__인구천명당의료기관종사의사수＜br＞(A÷B×1000)",
+   "transform": "none",
+   "label_en": "Physicians per 1000",
+   "label_ko": "인구 천명당 의사 수",
+   "expected_direction": "",
+   "role": "forced",
+   "raw_key": "eloc__DT_1YL20981__인구천명당의료기관종사의사수＜br＞(A÷B×1000)"
+  },
+  "sex_ratio": {
+   "key": "sex_ratio",
+   "column": "eloc__DT_1YL20701__남녀성비＜br＞(A÷B×100)",
+   "transform": "none",
+   "label_en": "Sex ratio (men per 100 women)",
+   "label_ko": "남녀성비",
+   "expected_direction": "",
+   "role": "forced",
+   "raw_key": "eloc__DT_1YL20701__남녀성비＜br＞(A÷B×100)"
+  },
+  "fiscal_independence": {
+   "key": "fiscal_independence",
+   "column": "eloc__DT_1YL20891__재정자주도(세입과목개편전)",
+   "transform": "none",
+   "label_en": "Fiscal independence (%)",
+   "label_ko": "재정자주도",
+   "expected_direction": "",
+   "role": "forced",
+   "raw_key": "eloc__DT_1YL20891__재정자주도(세입과목개편전)"
+  },
+  "pop80_share": {
+   "key": "pop80_share",
+   "column": "ext__pop80_share",
+   "transform": "none",
+   "label_en": "Population aged 80+ share (%)",
+   "label_ko": "80세 이상 인구 비율",
+   "expected_direction": "",
+   "role": "forced",
+   "raw_key": "ext__pop80_share"
+  },
+  "dentists_per_100k": {
+   "key": "dentists_per_100k",
+   "column": "ext__dentists_per100k",
+   "transform": "log",
+   "label_en": "Dentists per 100k (log)",
+   "label_ko": "치과의사 수(10만 명당 로그)",
+   "expected_direction": "+ (가능 요인: 치과 공급이 많으면 이용 증가)",
+   "role": "candidate",
+   "raw_key": "ext__dentists_per100k"
+  },
+  "basic_livelihood_rate": {
+   "key": "basic_livelihood_rate",
+   "column": "ext__basic_livelihood_rate",
+   "transform": "none",
+   "label_en": "Basic-livelihood security recipient rate (%)",
+   "label_ko": "국민기초생활보장 수급자 비율",
+   "expected_direction": "- (가능 요인: 박탈 지역은 필요가 커도 이용이 적음)",
+   "role": "candidate",
+   "raw_key": "ext__basic_livelihood_rate"
+  },
+  "tertiary_educated_share": {
+   "key": "tertiary_educated_share",
+   "column": "ext__tertiary_educated_share",
+   "transform": "none",
+   "label_en": "Tertiary-educated share (%)",
+   "label_ko": "고등교육 이수 비율",
+   "expected_direction": "+ (소인 요인: 교육 수준이 높으면 예방·정기 치과 이용 증가)",
+   "role": "candidate",
+   "raw_key": "ext__tertiary_educated_share"
+  },
+  "older_single_household_share": {
+   "key": "older_single_household_share",
+   "column": "eloc__DT_1YL12701__독거노인가구비율＜br＞(A÷B×100)",
+   "transform": "none",
+   "label_en": "Older-adult single-person household share (%)",
+   "label_ko": "독거노인가구비율",
+   "expected_direction": "- (가능 요인: 독거 노인은 접근 장벽·사회적 지지 부족)",
+   "role": "candidate",
+   "raw_key": "eloc__DT_1YL12701__독거노인가구비율＜br＞(A÷B×100)"
+  },
+  "current_smoking_rate": {
+   "key": "current_smoking_rate",
+   "column": "kchs__DT_H_SM__SR",
+   "transform": "none",
+   "label_en": "Current smoking rate (SR %)",
+   "label_ko": "현재흡연율",
+   "expected_direction": "+ (필요 요인: 흡연은 치주염 진행 위험인자, 등급 수정인자)",
+   "role": "candidate",
+   "raw_key": "kchs__DT_H_SM__SR"
+  },
+  "diabetes_diagnosis_rate": {
+   "key": "diabetes_diagnosis_rate",
+   "column": "kchs__DT_DIA_DOCTOR__SR",
+   "transform": "none",
+   "label_en": "Diagnosed diabetes rate (age 30+; SR %)",
+   "label_ko": "당뇨병 진단 경험률",
+   "expected_direction": "+ (필요 요인: 당뇨는 치주염과 양방향 관계, 등급 수정인자)",
+   "role": "candidate",
+   "raw_key": "kchs__DT_DIA_DOCTOR__SR"
+  },
+  "chewing_discomfort_rate_65plus": {
+   "key": "chewing_discomfort_rate_65plus",
+   "column": "kchs__DT_H_OR_INCONV__SR",
+   "transform": "none",
+   "label_en": "Chewing discomfort rate 65+ (SR %)",
+   "label_ko": "저작불편호소율(65세 이상)",
+   "expected_direction": "+ (필요 요인: 65세 이상 저작 불편 = 구강 질환 부담)",
+   "role": "candidate",
+   "raw_key": "kchs__DT_H_OR_INCONV__SR"
+  },
+  "toothbrushing_after_lunch_rate": {
+   "key": "toothbrushing_after_lunch_rate",
+   "column": "kchs__DT_H_OR_BRUSH__SR",
+   "transform": "none",
+   "label_en": "Toothbrushing-after-lunch rate (SR %)",
+   "label_ko": "점심 후 칫솔질 실천율",
+   "expected_direction": "+ (구강 건강 행태: 구강 위생 실천은 정기 치과 방문과 함께 감)",
+   "role": "candidate",
+   "raw_key": "kchs__DT_H_OR_BRUSH__SR"
+  },
+  "screening_uptake": {
+   "key": "screening_uptake",
+   "column": "chk__수검률",
+   "transform": "none",
+   "label_en": "Health screening uptake (%)",
+   "label_ko": "건강검진 수검률",
+   "expected_direction": "+ (이용 성향: 예방 서비스 수진 성향)",
+   "role": "candidate",
+   "raw_key": "chk__수검률"
+  },
+  "walking_practice_rate": {
+   "key": "walking_practice_rate",
+   "column": "kchs__DT_H_EX_WALK__SR",
+   "transform": "none",
+   "label_en": "Walking practice rate (SR %)",
+   "label_ko": "걷기 실천율",
+   "expected_direction": "- (신체활동: 치주염 위험 감소, 한 축)",
+   "role": "candidate",
+   "raw_key": "kchs__DT_H_EX_WALK__SR"
+  },
+  "obesity_rate": {
+   "key": "obesity_rate",
+   "column": "kchs__DT_H_OBE_OBE__SR",
+   "transform": "none",
+   "label_en": "Obesity rate (self-reported SR %)",
+   "label_ko": "비만율(자가보고)",
+   "expected_direction": "",
+   "role": "candidate_sensitivity",
+   "raw_key": "kchs__DT_H_OBE_OBE__SR"
+  },
+  "seatbelt_wearing_rate": {
+   "key": "seatbelt_wearing_rate",
+   "column": "kchs__DT_H_BELT__SR",
+   "transform": "none",
+   "label_en": "Driver seat-belt wearing rate (SR %)",
+   "label_ko": "운전자 안전벨트 착용률",
+   "expected_direction": "",
+   "role": "negative",
+   "raw_key": "kchs__DT_H_BELT__SR"
+  },
+  "hit_and_run_rate": {
+   "key": "hit_and_run_rate",
+   "column": "eloc__DT_1YL13901__뺑소니교통사고율＜br＞(A÷B×100)",
+   "transform": "none",
+   "label_en": "Hit-and-run traffic accident rate (%)",
+   "label_ko": "뺑소니 교통사고율",
+   "expected_direction": "",
+   "role": "negative",
+   "raw_key": "eloc__DT_1YL13901__뺑소니교통사고율＜br＞(A÷B×100)"
+  },
+  "traffic_culture_index": {
+   "key": "traffic_culture_index",
+   "column": "eloc__DT_1YL20331__지수__계",
+   "transform": "none",
+   "label_en": "Traffic culture index",
+   "label_ko": "교통문화지수",
+   "expected_direction": "",
+   "role": "negative",
+   "raw_key": "eloc__DT_1YL20331__지수__계"
+  }
+ },
+ "rules": {
+  "waic_tol": 4.0,
+  "cpo_fail_frac": 0.05,
+  "main_set": "S1_narrative_full",
+  "vif_threshold": 10.0,
+  "vif_action": "report",
+  "multiverse_n": 200,
+  "windows": {
+   "W1_2011-15": [
+    2011,
+    2015
+   ],
+   "W2_2016-19": [
+    2016,
+    2019
+   ],
+   "W3_2020-24": [
+    2020,
+    2024
+   ]
+  },
+  "covid_post_from": 2020,
+  "years": [
+   2011,
+   2024
+  ],
+  "raw_rules": {
+   "likelihood": "forced-only 모형 WAIC 낮은 쪽(Poisson/NB)",
+   "set_choice": "WAIC 최소, 4 이내면 변수 적은 세트",
+   "credible": "95% CrI 1 제외",
+   "vif_drop": 10,
+   "multiverse_specs": 200,
+   "main_model_note": "주모형 = S1_narrative_full(가설 10 + 강제통제 5). 세트를 다시 바꾸지 않음. VIF>10 유지·보고. 칫솔질 2014년 이전은 셀 처리 규칙대로."
+  },
+  "main_model_note": "Principal model = S1_narrative_full (10 district characteristics + 5 forced controls). VIF>10 retained and reported."
+ },
+ "note": "Covariates selected from the dental care use literature and grouped by the Andersen behavioral model: enabling (dentist density, basic livelihood security recipients, older adults living alone), predisposing (tertiary education), need (current smoking, diagnosed diabetes, chewing difficulty aged 65+) and health behaviors (toothbrushing after lunch, general health screening uptake, walking).",
+ "source_json": "sets_PERIO_std3.json",
+ "suffix": "_std3",
+ "offset_E_column": "E_std2",
+ "offset_E_file": "PERIO_Estd2.csv",
+ "offset_E_sensitivity_column": null,
+ "offset_E_label": "age-standardised E, fine age bands to 75+ (E_std2)",
+ "sets_after_vif": {
+  "S1_narrative_full": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "older_single_household_share",
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate",
+   "chewing_discomfort_rate_65plus",
+   "toothbrushing_after_lunch_rate",
+   "screening_uptake",
+   "walking_practice_rate"
+  ],
+  "S2_enabling": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "older_single_household_share"
+  ],
+  "S3_need": [
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate",
+   "chewing_discomfort_rate_65plus"
+  ],
+  "S4_oral_health_behaviour": [
+   "toothbrushing_after_lunch_rate",
+   "screening_uptake",
+   "walking_practice_rate"
+  ],
+  "S5_core": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate"
+  ],
+  "S1b_obesity_sensitivity": [
+   "dentists_per_100k",
+   "basic_livelihood_rate",
+   "tertiary_educated_share",
+   "older_single_household_share",
+   "current_smoking_rate",
+   "diabetes_diagnosis_rate",
+   "chewing_discomfort_rate_65plus",
+   "toothbrushing_after_lunch_rate",
+   "screening_uptake",
+   "walking_practice_rate",
+   "obesity_rate"
+  ]
+ }
+}
