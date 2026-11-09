@@ -4,7 +4,7 @@ Analysis code for the manuscript
 
 > Kim S. *Does dental care in Korea follow oral disease need, or education and dentist supply? A small-area study, 2011-2024.* Submitted to the *Journal of Public Health Dentistry* (under review).
 
-Archived version: Zenodo, https://doi.org/10.5281/zenodo.PENDING (v1.0.0).
+Archived version: Zenodo, https://doi.org/10.5281/zenodo.24084021 (v1.0.0).
 
 This repository is shared privately for peer review and will be made public on acceptance. Please do not redistribute it while the manuscript is under review.
 
