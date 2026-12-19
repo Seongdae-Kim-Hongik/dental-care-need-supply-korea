@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# figs_perio.py — JPHD 투고용 그림 2장 + 보충 그림 S1(결과 CSV·경계에서 다시 그림, 1000 dpi RGB 컬러, Arial 8 pt, 그림 안 설명문 없음, 한글 없음)
+# figs_perio.py — 투고용 그림 2장 + 보충 그림 S1(결과 CSV·경계에서 다시 그림, 1000 dpi RGB 컬러, Arial 8 pt, 그림 안 설명문 없음, 한글 없음)
 #  Fig 1 (a) 전 기간 잔차 공간 RR 지도 (b) 조율·연령표준화율 추이 · Fig S1 (a) EHSA (b) 세 창 핫·콜드스팟 횟수 · Fig 2 부분집합 안정 4개 변수의 모형별 RR
 #  패널 문자 30 pt 굵게(기존 10 pt의 3배), 방위표 N 24 pt·화살표 3배(15 맨 위 「지도 패널 문자·방위표」 절)
 import os, unicodedata, numpy as np, pandas as pd, geopandas as gpd, matplotlib
@@ -29,7 +29,7 @@ def mapax(ax):
     ax.plot([bx, bx + 100000], [by, by], color="black", lw=1.2, solid_capstyle="butt"); ax.text(bx + 50000, by + 0.012 * H_, "100 km", ha="center", va="bottom", fontsize=7)
     ax.annotate("", xy=(x0 + 0.93 * W_, y0 + 0.99 * H_), xytext=(x0 + 0.93 * W_, y0 + 0.75 * H_), arrowprops=dict(arrowstyle="-|>,head_length=1.2,head_width=0.6", color="black", lw=2.4)); ax.text(x0 + 0.93 * W_, y0 + 0.72 * H_, "N", ha="center", va="top", fontsize=24, fontweight="bold")
 def save(fig, k):
-    p = os.path.join(FIG, f"JPHD_Fig{k}.png"); fig.savefig(p, dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.02); plt.close(fig)
+    p = os.path.join(FIG, f"Fig{k}.png"); fig.savefig(p, dpi=DPI, facecolor="white", bbox_inches="tight", pad_inches=0.02); plt.close(fig)
     im = Image.open(p).convert("RGB"); im.save(p, dpi=(DPI, DPI)); im.save(os.path.join(OUTF, f"Figure{k}.tif"), dpi=(DPI, DPI), compression="tiff_lzw")
     return im.size
 

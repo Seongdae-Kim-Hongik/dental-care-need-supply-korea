@@ -4,7 +4,7 @@ Analysis code for the manuscript
 
 > Kim S. *District education, dentist supply and insured dental care in Korea, 2011-2024.* Manuscript under peer review.
 
-Archived version: Zenodo, https://doi.org/10.5281/zenodo.25385106 (v1.1.0, revised analysis in `R1/`). The submission-era version is v1.0.0.
+Archived version: Zenodo, https://doi.org/10.5281/zenodo.25409480 (v1.1.1, revised analysis in `R1/`). The submission-era version is v1.0.0.
 
 ## Contents
 
@@ -45,7 +45,7 @@ The boundary file is found at `data/boundary/final.shp` by default; set `ST_SHP`
 
 ## Software
 
-R 4.6.0 with R-INLA 25.10.19, spdep and sf; Python 3.9 with pandas, geopandas, numpy, scipy, matplotlib and python-docx.
+R 4.6.0 with R-INLA 25.10.19, spdep and sf; Python 3.9 with pandas, geopandas, numpy, scipy, matplotlib, statsmodels and python-docx.
 
 ## License
 

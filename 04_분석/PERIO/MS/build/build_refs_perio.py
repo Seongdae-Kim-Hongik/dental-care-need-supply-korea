@@ -1,6 +1,6 @@
-# build_refs_perio.py — 치과 이용 JPHD 참고문헌 메타데이터 캐시(refs_perio.json, 2026-11-09). 네트워크는 이 스크립트에서만.
+# build_refs_perio.py — 치과 이용 참고문헌 메타데이터 캐시(refs_perio.json, 2026-11-09). 네트워크는 이 스크립트에서만.
 #  키 = 원고 원천(draft md + content_clrd.py)의 [@key]. manifest(ALL_refs.csv) PMID → PubMed esummary, 없으면 DOI → Crossref. 웹 문헌은 WEB 사전.
-#  Vancouver 서식은 build_jphd_perio.py가 이 캐시로 만든다.
+#  Vancouver 서식은 원고 빌더가 이 캐시로 만든다.
 import os, re, json, time, urllib.request, urllib.parse, glob
 import pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); MS = os.path.dirname(HERE)
@@ -33,7 +33,7 @@ for k in keys:
     if k.startswith("web:"): out[k] = WEB[k]; continue
     if k in out: continue
     doi = M.loc[k, "doi"]; assert doi, k
-    m = json.load(urllib.request.urlopen(urllib.request.Request("https://api.crossref.org/works/" + urllib.parse.quote(doi), headers={"User-Agent": "research (kimsd@hongik.ac.kr)"}), timeout=60))["message"]
+    m = json.load(urllib.request.urlopen(urllib.request.Request("https://api.crossref.org/works/" + urllib.parse.quote(doi), headers={"User-Agent": "research-reference-cache"}), timeout=60))["message"]
     au = [f"{a.get('family','')} {''.join(x[0] for x in re.split(r'[ -]', a.get('given','')) if x)}".strip() for a in m.get("author", [])]
     ct = (m.get("container-title") or [""])[0]; jt = JABBR.get(ct, (m.get("short-container-title") or [ct])[0])
     yr = (m.get("published-print") or m.get("published-online") or m.get("issued"))["date-parts"][0][0]
