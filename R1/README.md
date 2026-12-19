@@ -2,7 +2,7 @@
 
 District education, dentist supply and insured dental care in Korea, 2011-2024
 
-This directory supersedes the submission-era estimates. It is a code-only supplement to the baseline repository at revision faa2cdaf29b856361dc1fd25f1817af14401a222. The legacy manuscript builder reports earlier numbers. Use the R1 entry point for the revised analysis. No underlying data, credentials, review correspondence or participant records are distributed.
+This directory supersedes the submission-era estimates. It is a code-only supplement to the baseline repository at revision 5d78fb519858134aab633f7cb05a7c8360d85589 (tag v1.0.0). The legacy manuscript builder reports earlier numbers. Use the R1 entry point for the revised analysis. No underlying data, credentials, review correspondence or participant records are distributed.
 
 ## Inputs and execution
 

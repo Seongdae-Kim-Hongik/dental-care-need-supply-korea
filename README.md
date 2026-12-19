@@ -1,12 +1,10 @@
-# Dental care, oral disease need, education and dentist supply across Korean districts, 2011-2024
+# District education, dentist supply and insured dental care in Korea, 2011-2024
 
 Analysis code for the manuscript
 
-> Kim S. *Does dental care in Korea follow oral disease need, or education and dentist supply? A small-area study, 2011-2024.* Submitted to the *Journal of Public Health Dentistry* (under review).
+> Kim S. *District education, dentist supply and insured dental care in Korea, 2011-2024.* Manuscript submitted to the *Journal of Public Health Dentistry*.
 
-Archived version: Zenodo, https://doi.org/10.5281/zenodo.24084021 (v1.0.0).
-
-This repository is shared privately for peer review and will be made public on acceptance. Please do not redistribute it while the manuscript is under review.
+Archived version: Zenodo, https://doi.org/10.5281/zenodo.25385106 (v1.1.0, revised analysis in `R1/`). The submission-era version is v1.0.0.
 
 ## Contents
 
