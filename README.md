@@ -2,7 +2,7 @@
 
 Analysis code for the manuscript
 
-> Kim S. *District education, dentist supply and insured dental care in Korea, 2011-2024.* Manuscript submitted to the *Journal of Public Health Dentistry*.
+> Kim S. *District education, dentist supply and insured dental care in Korea, 2011-2024.* Manuscript under peer review.
 
 Archived version: Zenodo, https://doi.org/10.5281/zenodo.25385106 (v1.1.0, revised analysis in `R1/`). The submission-era version is v1.0.0.
 
